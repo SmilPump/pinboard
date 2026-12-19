@@ -1,0 +1,37 @@
+/* Блок ошибки на месте данных, которые не загрузились */
+.error-view {
+  max-width: 420px;
+  margin: var(--space-5) auto;
+  padding: var(--space-4);
+  border-radius: var(--radius-medium);
+  background: var(--color-error-bg);
+  color: var(--color-error);
+  text-align: center;
+}
+
+.error-view__title {
+  font-size: var(--font-size-large);
+}
+
+.error-view__message {
+  margin-top: var(--space-2);
+}
+
+/* Строка с кодом ошибки */
+.error-view__code {
+  margin-top: var(--space-2);
+  font-size: var(--font-size-small);
+}
+
+/* Кнопка повтора загрузки */
+.error-view__retry {
+  margin-top: var(--space-3);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-round);
+  background: var(--color-error);
+  color: var(--color-on-accent);
+}
+
+.error-view__retry:hover {
+  opacity: 0.9;
+}

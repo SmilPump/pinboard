@@ -1,6 +1,7 @@
 // Тексты интерфейса
 export const UI_TEXTS = Object.freeze({
   navigation: Object.freeze({
+    main: "Main navigation",
     home: "Home",
     boards: "Boards",
     create: "Create",
@@ -12,6 +13,8 @@ export const UI_TEXTS = Object.freeze({
 
   topbar: Object.freeze({
     searchPlaceholder: "Search",
+    searchLabel: "Search photos",
+    profileLabel: "My profile",
   }),
 
   actions: Object.freeze({
@@ -20,6 +23,7 @@ export const UI_TEXTS = Object.freeze({
     share: "Share",
     retry: "Retry",
     cancel: "Cancel",
+    close: "Close",
   }),
 
   states: Object.freeze({

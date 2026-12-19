@@ -1,0 +1,32 @@
+/* Временная панель проверки компонентов.
+   TODO: удалить в части 2 вместе с панелью в feed-page.js */
+.dev-panel {
+  margin-top: var(--space-5);
+  padding: var(--space-4);
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-medium);
+}
+
+.dev-panel__title {
+  font-size: var(--font-size-base);
+  color: var(--color-text-muted);
+}
+
+/* Ряд кнопок проверки, переносится на новую строку на узком экране */
+.dev-panel__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+/* Кнопка проверки одного компонента */
+.dev-panel__button {
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-round);
+  background: var(--color-surface);
+}
+
+.dev-panel__button:hover {
+  background: var(--color-surface-hover);
+}

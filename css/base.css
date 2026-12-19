@@ -1,7 +1,9 @@
 /* Переменные сайта: цвета, шрифт, отступы, скругления, размеры каркаса.
    Подставляются в другие файлы записью var(--имя) */
 :root {
-  --color-bg: #FBF8F5;
+   --color-bg: #FFFFFF;
+  /* Фон боковой панели и верхней строки */
+  --color-panel: #FBF8F5;
   --color-surface: #F0E8E0;
   --color-surface-hover: #E6DBD0;
   --color-border: #E3D8CC;

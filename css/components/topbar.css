@@ -1,0 +1,38 @@
+/* Форма поиска, занимает всё свободное место в верхней строке */
+.app-topbar__search {
+  flex: 1;
+}
+
+/* Поле ввода поиска */
+.app-topbar__search-input {
+  width: 100%;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid transparent;
+  border-radius: var(--radius-round);
+  background: var(--color-surface);
+}
+
+.app-topbar__search-input:focus {
+  border-color: var(--color-accent);
+  background: var(--color-bg);
+}
+
+/* Круглая ссылка на профиль справа.
+   TODO: здесь будет аватар вошедшего пользователя, сейчас иконка */
+.app-topbar__profile {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-round);
+  background: var(--color-surface);
+}
+
+.app-topbar__profile:hover {
+  background: var(--color-surface-hover);
+}
+
+.app-topbar__profile svg {
+  width: 24px;
+  height: 24px;
+}
