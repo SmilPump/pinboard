@@ -15,7 +15,8 @@ export function installGlobalErrorHandler(onError) {
   }
 
   window.addEventListener("error", (event) => {
-    // События без объекта ошибки  пропускаем
+    // event.error пуст, если браузер сообщает не об исключении, а о служебном
+    // событии (например, ResizeObserver loop). Переводить и показывать нечего
     if (event.error) {
       handle(event.error);
     }

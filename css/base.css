@@ -1,0 +1,126 @@
+/* Переменные сайта: цвета, шрифт, отступы, скругления, размеры каркаса.
+   Подставляются в другие файлы записью var(--имя) */
+:root {
+  --color-bg: #FBF8F5;
+  --color-surface: #F0E8E0;
+  --color-surface-hover: #E6DBD0;
+  --color-border: #E3D8CC;
+  --color-text: #1F1A17;
+  --color-text-muted: #6F645B;
+  --color-accent: #8B5A3C;
+  --color-accent-hover: #6F4530;
+  --color-on-accent: #FFFFFF;
+
+  /* Пастельные оттенки: пыльная роза, шалфей (серо-зелёный), кремовый */
+  --color-pastel-rose: #E8C9C1;
+  --color-pastel-sage: #C9D3C0;
+  --color-pastel-cream: #F3E5D0;
+
+  --color-error: #B3261E;
+  --color-error-bg: #F9E3E0;
+  --color-success: #2F6B3F;
+  --color-success-bg: #E3F0E5;
+
+  --font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  --font-size-small: 0.8125rem;
+  --font-size-base: 1rem;
+  --font-size-large: 1.25rem;
+
+  /* Шкала отступов */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 16px;
+  --space-4: 24px;
+  --space-5: 32px;
+
+  --radius-small: 8px;
+  --radius-medium: 16px;
+  --radius-round: 999px;
+
+  --transition-fast: 150ms ease;
+
+  /* Размеры каркаса, используются в layout.css */
+  --sidebar-width: 72px;
+  --topbar-height: 72px;
+}
+
+/* TODO: тёмная тема. Здесь будет блок с другими значениями цветовых переменных */
+
+/* Размер элемента считается вместе с рамкой и внутренним отступом */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Убирает стандартные отступы браузера у всех элементов */
+* {
+  margin: 0;
+  padding: 0;
+}
+
+/* Основной шрифт, цвет текста и фон страницы */
+body {
+  font-family: var(--font-family);
+  font-size: var(--font-size-base);
+  line-height: 1.5;
+  color: var(--color-text);
+  background: var(--color-bg);
+}
+
+/* Картинки и видео не выходят за ширину контейнера */
+img,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+/* Ссылки без подчёркивания, цвет берут у окружающего текста */
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Кнопки и поля ввода используют шрифт и цвет страницы, а не системные */
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+/* Кнопки без рамки и фона, их оформляют отдельными классами */
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+/* Контур у элемента, выбранного клавишей Tab */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* Отключает анимации для пользователей с настройкой системы «меньше анимации».
+   !important нужен, чтобы перекрыть любые стили компонентов */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Прячет текст с экрана, но оставляет его для экранных читалок
+   (подписи у кнопок, где есть только иконка) */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

@@ -1,0 +1,81 @@
+/* Боковая панель слева с иконками навигации, на всех страницах */
+.app-sidebar {
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  width: var(--sidebar-width);
+  padding: var(--space-3) 0;
+  background: var(--color-bg);
+  border-right: 1px solid var(--color-border);
+}
+
+/* Одна иконка-ссылка в боковой панели */
+.app-sidebar__link {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-small);
+  color: var(--color-text);
+  transition: background var(--transition-fast);
+}
+
+.app-sidebar__link:hover {
+  background: var(--color-surface-hover);
+}
+
+/* Ссылка на страницу, которая открыта сейчас.
+   Атрибут aria-current="page" выставляет компонент sidebar */
+.app-sidebar__link[aria-current="page"] {
+  background: var(--color-pastel-cream);
+  color: var(--color-accent);
+}
+
+/* Вариант ссылки: прижата к низу панели (настройки) */
+.app-sidebar__link--bottom {
+  margin-top: auto;
+}
+
+/* Картинка-иконка внутри ссылки.
+   TODO: дизайн иконок и логотипа, сейчас задан только размер */
+.app-sidebar__link svg {
+  width: 24px;
+  height: 24px;
+}
+
+/* Верхняя строка с поиском и кнопкой профиля, остаётся наверху при прокрутке */
+.app-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--topbar-height);
+  margin-left: var(--sidebar-width);
+  padding: 0 var(--space-4);
+  background: var(--color-bg);
+}
+
+/* Основная область страницы справа от панели: сюда страницы выводят свой контент */
+.app-content {
+  margin-left: var(--sidebar-width);
+  padding: 0 var(--space-4) var(--space-5);
+}
+
+/* Телефон: панель уже, отступы меньше */
+@media (max-width: 600px) {
+  :root {
+    --sidebar-width: 56px;
+  }
+
+  .app-topbar,
+  .app-content {
+    padding-left: var(--space-3);
+    padding-right: var(--space-3);
+  }
+}
