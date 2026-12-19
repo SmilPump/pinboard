@@ -1,13 +1,18 @@
+import { AppError } from "../../core/errors/app-error.js";
 import { simulateNetwork } from "./mock-network.js";
 import { SAMPLE_PHOTOS, SAMPLE_PHOTO_IMAGES, SAMPLE_PROFILES } from "./sample-data.js";
 
-// Заглушка хранилища фото
+function sortNewestFirst(photos) {
+  return [...photos].sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+}
+
+// Заглушка хранилища фото. Методы и формат ответа такие же, как будут у Supabase
 export class MockPhotoRepository {
   // Возвращает { photos, hasMore }, новые фото идут первыми
   async getPhotos({ offset, limit }) {
     await simulateNetwork();
 
-    const newestFirst = [...SAMPLE_PHOTOS].sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+    const newestFirst = sortNewestFirst(SAMPLE_PHOTOS);
     const page = newestFirst.slice(offset, offset + limit);
 
     return {
@@ -16,7 +21,30 @@ export class MockPhotoRepository {
     };
   }
 
-  // Собирает фото вместе с автором и картинками
+  // Если фото нет, выбрасывает PHOTO_NOT_FOUND
+  async getPhotoById(id) {
+    await simulateNetwork();
+
+    const sample = SAMPLE_PHOTOS.find((photo) => photo.id === id);
+    if (!sample) {
+      throw new AppError("PHOTO_NOT_FOUND");
+    }
+    return this.#buildPhoto(sample);
+  }
+
+  // Другие фото автора, новые первыми
+  async getPhotosByOwner({ ownerId, excludePhotoId, limit }) {
+    await simulateNetwork();
+
+    const ownerPhotos = SAMPLE_PHOTOS.filter(
+      (photo) => photo.ownerId === ownerId && photo.id !== excludePhotoId
+    );
+    return sortNewestFirst(ownerPhotos)
+      .slice(0, limit)
+      .map((sample) => this.#buildPhoto(sample));
+  }
+
+  // Собирает фото вместе с автором и картинками, как это сделает запрос к базе
   #buildPhoto(sample) {
     const images = SAMPLE_PHOTO_IMAGES
       .filter((image) => image.photoId === sample.id)

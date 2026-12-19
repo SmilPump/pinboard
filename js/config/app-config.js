@@ -34,6 +34,10 @@ export const APP_CONFIG = Object.freeze({
     timeToLiveMs: 5 * 60 * 1000,
   }),
 
+  photoPage: Object.freeze({
+  moreFromOwnerLimit: 6,
+  }),
+
   // Настройки заглушек данных
   mock: Object.freeze({
     networkDelayMs: 300,

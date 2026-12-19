@@ -41,4 +41,41 @@ export const SAMPLE_PHOTO_IMAGES = Object.freeze([
   { id: "image-11", photoId: "photo-11", url: `${SAMPLES_PATH}/photo-11.jpg`, width: 669, height: 457, position: 0 },
   { id: "image-12", photoId: "photo-12", url: `${SAMPLES_PATH}/photo-12.jpg`, width: 272, height: 185, position: 0 },
   { id: "image-13", photoId: "photo-13", url: `${SAMPLES_PATH}/photo-13.jpg`, width: 275, height: 183, position: 0 },
+  { id: "image-14", photoId: "photo-1", url: `${SAMPLES_PATH}/photo-10.jpg`, width: 280, height: 498, position: 1 },
+  { id: "image-15", photoId: "photo-4", url: `${SAMPLES_PATH}/photo-06.jpg`, width: 316, height: 632, position: 1 },
+  { id: "image-16", photoId: "photo-4", url: `${SAMPLES_PATH}/photo-11.jpg`, width: 669, height: 457, position: 2 },
+  { id: "image-17", photoId: "photo-9", url: `${SAMPLES_PATH}/photo-12.jpg`, width: 272, height: 185, position: 1 },
 ]);
+
+// Каждая запись это один лайк: пользователь поставил лайк фото
+export const SAMPLE_LIKES = Object.freeze([
+  { userId: "user-2", photoId: "photo-1" },
+  { userId: "user-3", photoId: "photo-1" },
+  { userId: "user-4", photoId: "photo-1" },
+  { userId: "user-1", photoId: "photo-2" },
+  { userId: "user-3", photoId: "photo-2" },
+  { userId: "user-1", photoId: "photo-3" },
+  { userId: "user-1", photoId: "photo-4" },
+  { userId: "user-2", photoId: "photo-4" },
+  { userId: "user-3", photoId: "photo-4" },
+  { userId: "user-4", photoId: "photo-4" },
+  { userId: "user-2", photoId: "photo-5" },
+  { userId: "user-3", photoId: "photo-9" },
+  { userId: "user-4", photoId: "photo-9" },
+  { userId: "user-1", photoId: "photo-11" },
+  { userId: "user-2", photoId: "photo-11" },
+]);
+
+export const SAMPLE_COMMENTS = Object.freeze([
+  { id: "comment-1", photoId: "photo-1", authorId: "user-2", text: "The colors are incredible.", createdAt: "2026-12-18T12:10:00Z" },
+  { id: "comment-2", photoId: "photo-1", authorId: "user-3", text: "Looks like a poster from a game.", createdAt: "2026-12-18T15:42:00Z" },
+  { id: "comment-3", photoId: "photo-1", authorId: "user-4", text: "Where can I find more of this artist?", createdAt: "2026-12-19T08:05:00Z" },
+  { id: "comment-4", photoId: "photo-2", authorId: "user-1", text: "Those eyes are unreal.", createdAt: "2026-12-17T18:20:00Z" },
+  { id: "comment-5", photoId: "photo-2", authorId: "user-4", text: "Great detail on the mane.", createdAt: "2026-12-18T09:30:00Z" },
+  { id: "comment-6", photoId: "photo-4", authorId: "user-1", text: "I want to go there.", createdAt: "2026-12-15T14:00:00Z" },
+  { id: "comment-7", photoId: "photo-4", authorId: "user-2", text: "Is this a national park?", createdAt: "2026-12-15T16:25:00Z" },
+  { id: "comment-8", photoId: "photo-4", authorId: "user-3", text: "So green and peaceful.", createdAt: "2026-12-16T07:45:00Z" },
+  { id: "comment-9", photoId: "photo-4", authorId: "user-1", text: "Beautiful shot.", createdAt: "2026-12-17T10:15:00Z" },
+  { id: "comment-10", photoId: "photo-9", authorId: "user-2", text: "Perfect colors for spring.", createdAt: "2026-12-10T17:30:00Z" },
+]);
+
