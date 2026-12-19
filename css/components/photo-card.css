@@ -1,0 +1,104 @@
+/* Область с картинкой; кнопки позиционируются относительно неё */
+.photo-card__cover {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-medium);
+  background: var(--color-surface);
+}
+
+/* Ссылка на страницу фото, занимает всю картинку */
+.photo-card__link {
+  display: block;
+}
+
+.photo-card__image {
+  width: 100%;
+  height: auto;
+}
+
+/* Слой с затемнением и кнопками, виден при наведении или выборе клавишей Tab.
+   pointer-events: none пропускает клик сквозь слой к ссылке */
+.photo-card__actions {
+  position: absolute;
+  inset: 0;
+  background: rgba(31, 26, 23, 0.25);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--transition-fast);
+}
+
+.photo-card__cover:hover .photo-card__actions,
+.photo-card__cover:focus-within .photo-card__actions {
+  opacity: 1;
+}
+
+/* Кнопка Save в правом верхнем углу картинки */
+.photo-card__save {
+  position: absolute;
+  top: var(--space-3);
+  right: var(--space-3);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-round);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  font-weight: 600;
+  pointer-events: auto;
+}
+
+.photo-card__save:hover {
+  background: var(--color-accent-hover);
+}
+
+/* Круглая кнопка Share в правом нижнем углу картинки */
+.photo-card__share {
+  position: absolute;
+  right: var(--space-3);
+  bottom: var(--space-3);
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-round);
+  background: #FFFFFF;
+  pointer-events: auto;
+}
+
+.photo-card__share svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* Название под картинкой; длинное обрезается, чтобы высота подписи была одинаковой */
+.photo-card__title {
+  margin-top: var(--space-2);
+  overflow: hidden;
+  font-size: var(--font-size-base);
+  font-weight: 600;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* Строка с аватаром и именем автора */
+.photo-card__author {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  height: 24px;
+  font-size: var(--font-size-small);
+  color: var(--color-text-muted);
+}
+
+/* Маленький круглый аватар автора */
+.photo-card__avatar {
+  width: 20px;
+  height: 20px;
+  border-radius: var(--radius-round);
+}
+
+/* На сенсорных экранах нет наведения, поэтому кнопки видны всегда */
+@media (hover: none) {
+  .photo-card__actions {
+    background: none;
+    opacity: 1;
+  }
+}

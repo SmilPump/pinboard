@@ -34,6 +34,12 @@ export const APP_CONFIG = Object.freeze({
     timeToLiveMs: 5 * 60 * 1000,
   }),
 
+  // Настройки заглушек данных
+  mock: Object.freeze({
+    networkDelayMs: 300,
+    simulateFailure: false, // true: любая загрузка завершается ошибкой E-3001
+  }),
+
   // publishable key. i url
   supabase: Object.freeze({
     url: "",

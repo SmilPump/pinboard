@@ -1,0 +1,15 @@
+/* Сетка фото: колонки стоят в ряд, карточки в них раскладывает photo-grid.js */
+.photo-grid {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+/* Одна колонка сетки; min-width нужен, чтобы широкая картинка не растягивала колонку */
+.photo-grid__column {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+}

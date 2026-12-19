@@ -34,5 +34,6 @@ export const UI_TEXTS = Object.freeze({
   feed: Object.freeze({
     emptyTitle: "No photos yet",
     emptyHint: "Photos you add will appear here.",
+    linkCopied: "Link copied",
   }),
 });

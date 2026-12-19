@@ -3,67 +3,114 @@ import { AppShell } from "../components/app-shell.js";
 import { EmptyState } from "../components/empty-state.js";
 import { ErrorView } from "../components/error-view.js";
 import { Loader } from "../components/loader.js";
+import { PhotoCard } from "../components/photo-card.js";
+import { PhotoGrid } from "../components/photo-grid.js";
 import { AppError } from "../core/errors/app-error.js";
 import { installGlobalErrorHandler } from "../core/errors/global-error-handler.js";
+import { photoService } from "../services/photo-service.js";
+
+// За сколько пикселей до конца страницы  грузит следующую порцию
+const LOAD_MORE_MARGIN = "400px";
 
 // Главная страница с лентой фото
 class FeedPage {
   #shell = new AppShell();
-  #viewElement = document.createElement("div");
+  #grid = new PhotoGrid();
+  #status = document.createElement("div"); // загрузка, ошибка или пустое состояние
+  #sentinel = document.createElement("div"); // метка внизу ленты
+  #observer = null;
+  #nextPageIndex = 0;
+  #loadedCount = 0;
+  #hasMore = true;
+  #isLoading = false;
 
   start() {
     this.#shell.mount();
     installGlobalErrorHandler((error) => this.#shell.toast.showError(error));
 
-    this.#shell.content.append(this.#viewElement);
-    this.#showEmpty();
+    this.#status.className = "feed-status";
+    this.#sentinel.className = "feed-sentinel";
+    this.#shell.content.append(this.#grid.element, this.#status, this.#sentinel);
 
-    // TODO: удалить в части 2, когда появится настоящая лента
-    this.#renderDevPanel();
+    // Когда метка попадает на экран, dowland next fotos.
+    // Первая порция грузится так же: метка видна сразу, пока лента пуста
+    this.#observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0].isIntersecting) {
+          this.#loadNextPage();
+        }
+      },
+      { rootMargin: LOAD_MORE_MARGIN }
+    );
+    this.#observer.observe(this.#sentinel);
   }
 
-  // Заменяет содержимое области страницы (загрузка, ошибка, пусто, лента)
-  #setView(element) {
-    this.#viewElement.replaceChildren(element);
-  }
-
-  #showEmpty() {
-    this.#setView(EmptyState.render(UI_TEXTS.feed.emptyTitle, UI_TEXTS.feed.emptyHint));
-  }
-
-  #showError() {
-    const error = new AppError("DATA_LOAD_FAILED");
-    this.#setView(ErrorView.render(error, () => this.#showEmpty()));
-  }
-
-  // Временная панель: кнопки для проверки компонентов шагов 2-5
-  #renderDevPanel() {
-    const actions = [
-      ["Show loader", () => this.#setView(Loader.render())],
-      ["Show error view", () => this.#showError()],
-      ["Show error toast", () => this.#shell.toast.showError(new AppError("DATA_LOAD_FAILED"))],
-      ["Show success toast", () => this.#shell.toast.showSuccess("Photo saved.")],
-      // Необработанная ошибка должна дойти до общего обработчика и стать кодом E-9000
-      ["Throw unhandled error", () => { throw new Error("Test unhandled error"); }],
-    ];
-
-    const panel = document.createElement("section");
-    panel.className = "dev-panel";
-    panel.innerHTML = `
-      <h2 class="dev-panel__title">Component check (temporary)</h2>
-      <div class="dev-panel__actions"></div>`;
-
-    const actionsElement = panel.querySelector(".dev-panel__actions");
-    for (const [label, handler] of actions) {
-      const button = document.createElement("button");
-      button.type = "button";
-      button.className = "dev-panel__button";
-      button.textContent = label;
-      button.addEventListener("click", handler);
-      actionsElement.append(button);
+  async #loadNextPage() {
+    if (this.#isLoading || !this.#hasMore) {
+      return;
     }
 
-    this.#shell.content.append(panel);
+    this.#isLoading = true;
+    this.#setStatus(Loader.render());
+
+    try {
+      const page = await photoService.getFeedPage(this.#nextPageIndex);
+      this.#grid.addItems(page.photos.map((photo) => this.#createItem(photo)));
+
+      this.#nextPageIndex += 1;
+      this.#loadedCount += page.photos.length;
+      this.#hasMore = page.hasMore;
+      this.#setStatus(this.#loadedCount === 0 ? this.#createEmptyState() : null);
+    } catch (error) {
+      error.logDetails();
+      this.#setStatus(ErrorView.render(error, () => this.#loadNextPage()));
+    } finally {
+      this.#isLoading = false;
+    }
+
+    
+    if (this.#hasMore && this.#status.childElementCount === 0) {
+      this.#observer.unobserve(this.#sentinel);
+      this.#observer.observe(this.#sentinel);
+    }
+  }
+
+  // Карточка вместе с пропорциями главной картинки для сетки
+  #createItem(photo) {
+    const cover = photo.images[0];
+    const handlers = {
+      onSave: () => this.#savePhoto(),
+      onShare: (sharedPhoto) => this.#sharePhoto(sharedPhoto),
+    };
+
+    return {
+      element: PhotoCard.render(photo, handlers),
+      aspectRatio: cover.height / cover.width,
+    };
+  }
+
+  // TODO: в части 7 здесь будет сохранение в базу. Пока входа нет, показываем ошибку
+  #savePhoto() {
+    this.#shell.toast.showError(new AppError("AUTH_REQUIRED"));
+  }
+
+  async #sharePhoto(photo) {
+    const url = new URL(`photo.html?id=${encodeURIComponent(photo.id)}`, location.href).href;
+    await navigator.clipboard.writeText(url);
+    this.#shell.toast.showSuccess(UI_TEXTS.feed.linkCopied);
+  }
+
+  #createEmptyState() {
+    return EmptyState.render(UI_TEXTS.feed.emptyTitle, UI_TEXTS.feed.emptyHint);
+  }
+
+  // Показывает элемент в блоке статуса; null очищает блок
+  #setStatus(element) {
+    if (element) {
+      this.#status.replaceChildren(element);
+    } else {
+      this.#status.replaceChildren();
+    }
   }
 }
 

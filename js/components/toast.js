@@ -2,6 +2,7 @@ import { UI_TEXTS } from "../config/ui-texts.js";
 import { escapeHtml } from "../core/utils/html-escape.js";
 
 const DISPLAY_DURATION_MS = 5000;
+const MAX_VISIBLE_TOASTS = 3;
 
 // Всплывающие уведомления в углу экрана
 export class Toast {
@@ -15,7 +16,7 @@ export class Toast {
 
   // appError: ошибка типа AppError
   showError(appError) {
-    this.#show("toast--error", "alert", `
+    this.#show(`error:${appError.code}`, "toast--error", "alert", `
       <p class="toast__title">${escapeHtml(appError.title)}</p>
       <p>${escapeHtml(appError.message)}</p>
       <p class="toast__code">
@@ -24,13 +25,18 @@ export class Toast {
   }
 
   showSuccess(message) {
-    this.#show("toast--success", "status", `<p>${escapeHtml(message)}</p>`);
+    this.#show(`success:${message}`, "toast--success", "status", `<p>${escapeHtml(message)}</p>`);
   }
 
-  // Роль alert озвучивается экранной читалкой сразу, status без прерывания
-  #show(variantClass, role, contentHtml) {
+   // Одинаковые уведомления (с одинаковым key) не копятся: новое заменяет старое
+  #show(key, variantClass, role, contentHtml) {
+    this.#removeByKey(key);
+
     const toast = document.createElement("div");
     toast.className = `toast ${variantClass}`;
+    toast.dataset.key = key;
+    // Атрибут role сообщает программам, которые читают страницу вслух:
+    // alert озвучивается сразу, status после текущей фразы
     toast.setAttribute("role", role);
     toast.innerHTML = `
       ${contentHtml}
@@ -41,6 +47,20 @@ export class Toast {
 
     toast.querySelector(".toast__close").addEventListener("click", () => toast.remove());
     this.#container.append(toast);
+    this.#removeOldest();
     setTimeout(() => toast.remove(), DISPLAY_DURATION_MS);
+  }
+
+  #removeByKey(key) {
+    Array.from(this.#container.children)
+      .filter((toast) => toast.dataset.key === key)
+      .forEach((toast) => toast.remove());
+  }
+
+  // Самые старые уведомления лежат в начале контейнера
+  #removeOldest() {
+    while (this.#container.children.length > MAX_VISIBLE_TOASTS) {
+      this.#container.firstElementChild.remove();
+    }
   }
 }
