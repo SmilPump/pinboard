@@ -46,7 +46,7 @@ export const APP_CONFIG = Object.freeze({
 
   // publishable key. i url
   supabase: Object.freeze({
-    url: "",
-    publishableKey: "",
+    url: "https://psflquknyhxpkiksyrgh.supabase.co",
+    publishableKey: "sb_publishable_DDMFrqidtJRdE_9IS9_rYg_7PchHRCa",
   }),
 });
