@@ -1,4 +1,5 @@
 import { debounce } from "../core/utils/debounce.js";
+import { PhotoCard } from "./photo-card.js";
 
 const MIN_COLUMN_WIDTH_PX = 220;
 const COLUMN_GAP_PX = 16; // равен --space-3 в base.css
@@ -17,9 +18,23 @@ export class PhotoGrid {
     window.addEventListener("resize", debounce(() => this.#handleResize(), RESIZE_DELAY_MS));
   }
 
-  // Элемент нужно вставить в страницу до первого addItems: число колонок считается по его ширине
+  // Элемент нужно вставить в страницу до первого добавления: число колонок считается по его ширине
   get element() {
     return this.#element;
+  }
+
+  // Создаёт карточки для фото и раскладывает их по колонкам.
+  // handlers: { onSave, onShare }, как у PhotoCard
+  addPhotos(photos, handlers) {
+    this.addItems(
+      photos.map((photo) => {
+        const cover = photo.images[0];
+        return {
+          element: PhotoCard.render(photo, handlers),
+          aspectRatio: cover.height / cover.width,
+        };
+      })
+    );
   }
 
   // item: { element: карточка, aspectRatio: высота картинки / ширина картинки }

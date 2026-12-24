@@ -1,5 +1,9 @@
 // Тексты интерфейса
 export const UI_TEXTS = Object.freeze({
+  site: Object.freeze({
+    name: "Pinboard",
+  }),
+
   navigation: Object.freeze({
     main: "Main navigation",
     home: "Home",
@@ -24,6 +28,8 @@ export const UI_TEXTS = Object.freeze({
     retry: "Retry",
     cancel: "Cancel",
     close: "Close",
+    more: "More options",
+    linkCopied: "Link copied",
   }),
 
   states: Object.freeze({
@@ -34,6 +40,25 @@ export const UI_TEXTS = Object.freeze({
   feed: Object.freeze({
     emptyTitle: "No photos yet",
     emptyHint: "Photos you add will appear here.",
-    linkCopied: "Link copied",
+  }),
+
+  photo: Object.freeze({
+    back: "Back",
+    like: "Like",
+    moreFromOwner: "More from this author",
+    previousImage: "Previous image",
+    nextImage: "Next image",
+    goToImage: "Go to image",
+  }),
+
+  comments: Object.freeze({
+    title: "Comments",
+    countOne: "comment",
+    countMany: "comments",
+    empty: "No comments yet",
+    placeholder: "Add a comment",
+    inputLabel: "Comment text",
+    post: "Post",
   }),
 });
+

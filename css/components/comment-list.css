@@ -1,0 +1,78 @@
+/* Заголовок блока: число комментариев */
+.comment-list__title {
+  font-size: var(--font-size-large);
+}
+
+/* Надпись, когда комментариев нет */
+.comment-list__empty {
+  margin-top: var(--space-2);
+  color: var(--color-text-muted);
+}
+
+/* Список комментариев */
+.comment-list__items {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+  list-style: none;
+}
+
+/* Один комментарий: аватар слева, текст справа */
+.comment-list__item {
+  display: flex;
+  gap: var(--space-2);
+}
+
+/* Круглый аватар автора комментария */
+.comment-list__avatar {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-round);
+}
+
+/* Имя автора перед текстом комментария */
+.comment-list__author {
+  margin-right: var(--space-1);
+  font-weight: 600;
+}
+
+/* Время публикации под комментарием */
+.comment-list__date {
+  font-size: var(--font-size-small);
+  color: var(--color-text-muted);
+}
+
+/* Форма нового комментария: поле и кнопка в ряд */
+.comment-list__form {
+  display: flex;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+}
+
+/* Поле ввода комментария */
+.comment-list__input {
+  flex: 1;
+  min-width: 0;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-round);
+}
+
+.comment-list__input:focus {
+  border-color: var(--color-accent);
+}
+
+/* Кнопка отправки комментария */
+.comment-list__submit {
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-round);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  font-weight: 600;
+}
+
+.comment-list__submit:hover {
+  background: var(--color-accent-hover);
+}

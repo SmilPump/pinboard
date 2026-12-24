@@ -1,0 +1,179 @@
+/* Страница фото: содержимое по центру, не шире 1016 пикселей */
+.photo-page {
+  max-width: 1016px;
+  margin: 0 auto;
+}
+
+/* Круглая кнопка «назад» над картинкой */
+.photo-page__back {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin-bottom: var(--space-3);
+  border-radius: var(--radius-round);
+  background: var(--color-surface);
+}
+
+.photo-page__back:hover {
+  background: var(--color-surface-hover);
+}
+
+.photo-page__back svg {
+  width: 24px;
+  height: 24px;
+}
+
+/* Две равные колонки: картинка слева, информация справа */
+.photo-page__layout {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-5);
+  align-items: start;
+}
+
+/* Правая колонка: детали, лайки и комментарии друг под другом */
+.photo-page__info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+/* Блок «Ещё от автора» под основной частью */
+.photo-page__more {
+  margin-top: var(--space-5);
+}
+
+.photo-page__more-title {
+  margin-bottom: var(--space-3);
+  font-size: var(--font-size-large);
+}
+
+/* Ряд кнопок над названием, прижат к правому краю */
+.photo-details__toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+}
+
+/* Круглые кнопки меню и Share */
+.photo-details__more,
+.photo-details__share {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-round);
+  background: var(--color-surface);
+}
+
+.photo-details__share:hover {
+  background: var(--color-surface-hover);
+}
+
+/* Меню пока отключено, оно появится позже */
+.photo-details__more:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+.photo-details__more svg,
+.photo-details__share svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* Кнопка Save в ряду над названием */
+.photo-details__save {
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-round);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  font-weight: 600;
+}
+
+.photo-details__save:hover {
+  background: var(--color-accent-hover);
+}
+
+/* Название фото */
+.photo-details__title {
+  font-size: 1.75rem;
+  line-height: 1.2;
+}
+
+/* Описание фото под названием */
+.photo-details__description {
+  margin-top: var(--space-2);
+}
+
+/* Ссылка на автора: аватар и имя */
+.photo-details__author {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+  font-weight: 600;
+}
+
+/* Круглый аватар автора */
+.photo-details__avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-round);
+}
+
+/* Время публикации */
+.photo-details__date {
+  margin-top: var(--space-2);
+  font-size: var(--font-size-small);
+  color: var(--color-text-muted);
+}
+
+/* Блок лайков: сердечко и число */
+.like-block {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+/* Кнопка-сердечко */
+.like-block__button {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-round);
+}
+
+.like-block__button:hover {
+  background: var(--color-surface);
+}
+
+.like-block__button svg {
+  width: 24px;
+  height: 24px;
+}
+
+/* Лайк поставлен: сердечко закрашено акцентным цветом */
+.like-block__button[aria-pressed="true"] {
+  color: var(--color-accent);
+}
+
+.like-block__button[aria-pressed="true"] svg {
+  fill: currentColor;
+}
+
+/* Число лайков */
+.like-block__count {
+  font-weight: 600;
+}
+
+/* Телефон: одна колонка, сначала картинка, потом информация */
+@media (max-width: 800px) {
+  .photo-page__layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

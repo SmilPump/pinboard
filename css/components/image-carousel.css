@@ -1,0 +1,74 @@
+/* Область просмотра: высота задаётся пропорциями первой картинки,
+   но не больше 80% высоты окна */
+.image-carousel__viewport {
+  position: relative;
+  max-height: 80vh;
+  overflow: hidden;
+  border-radius: var(--radius-medium);
+  background: var(--color-surface);
+}
+
+/* Картинка вписывается в область целиком, без обрезки */
+.image-carousel__image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Круглая кнопка-стрелка; позиция задаётся вариантами previous и next */
+.image-carousel__arrow {
+  position: absolute;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  transform: translateY(-50%);
+  border-radius: var(--radius-round);
+  background: #FFFFFF;
+}
+
+/* Атрибут hidden скрывает стрелку на первой и последней картинке */
+.image-carousel__arrow[hidden] {
+  display: none;
+}
+
+.image-carousel__arrow svg {
+  width: 24px;
+  height: 24px;
+}
+
+/* Вариант стрелки: слева */
+.image-carousel__arrow--previous {
+  left: var(--space-3);
+}
+
+/* Вариант стрелки: справа */
+.image-carousel__arrow--next {
+  right: var(--space-3);
+}
+
+/* Ряд точек внизу картинки */
+.image-carousel__dots {
+  position: absolute;
+  bottom: var(--space-3);
+  left: 50%;
+  display: flex;
+  gap: var(--space-2);
+  transform: translateX(-50%);
+}
+
+/* Одна точка; полупрозрачная, текущая непрозрачная */
+.image-carousel__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-round);
+  background: #FFFFFF;
+  opacity: 0.5;
+}
+
+.image-carousel__dot[aria-current="true"] {
+  opacity: 1;
+}
