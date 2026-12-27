@@ -9,6 +9,11 @@ export const ERROR_CATALOG = Object.freeze({
     "No connection",
     "Check your internet connection and try again."
   ),
+  TOO_MANY_REQUESTS: defineError(
+    "E-1002",
+    "Too many attempts",
+    "Please wait a moment and try again."
+  ),
   AUTH_REQUIRED: defineError(
     "E-2001",
     "Sign in required",
@@ -18,6 +23,36 @@ export const ERROR_CATALOG = Object.freeze({
     "E-2002",
     "Session expired",
     "Your session has expired. Please sign in again."
+  ),
+  INVALID_CREDENTIALS: defineError(
+    "E-2003",
+    "Wrong email or password",
+    "Check your email and password and try again."
+  ),
+  EMAIL_NOT_CONFIRMED: defineError(
+    "E-2004",
+    "Email not confirmed",
+    "Please confirm your email address, then log in."
+  ),
+  EMAIL_TAKEN: defineError(
+    "E-2005",
+    "Email already registered",
+    "An account with this email already exists. Try logging in."
+  ),
+  USERNAME_TAKEN: defineError(
+    "E-2006",
+    "Username taken",
+    "This username is already in use. Please choose another."
+  ),
+  WEAK_PASSWORD: defineError(
+    "E-2007",
+    "Weak password",
+    "Choose a stronger password and try again."
+  ),
+  INVALID_EMAIL: defineError(
+    "E-2008",
+    "Invalid email",
+    "This email address can't be used. Try another one."
   ),
   DATA_LOAD_FAILED: defineError(
     "E-3001",

@@ -60,5 +60,27 @@ export const UI_TEXTS = Object.freeze({
     inputLabel: "Comment text",
     post: "Post",
   }),
-});
 
+  auth: Object.freeze({
+    logIn: "Log in",
+    logOut: "Log out",
+    signUp: "Sign up",
+    logInTitle: "Log in to Pinboard",
+    signUpTitle: "Create an account",
+    email: "Email",
+    username: "Username",
+    password: "Password",
+    noAccount: "Don't have an account?",
+    haveAccount: "Already have an account?",
+    accountMenu: "Account menu",
+    confirmEmailNotice: "Account created. Confirm your email address, then log in.",
+  }),
+
+  validation: Object.freeze({
+    emailInvalid: "Enter a valid email address.",
+    passwordRequired: "Enter your password.",
+    usernameLength: "Username must be {min}-{max} characters long.",
+    usernameChars: "Use only letters, digits and underscores.",
+    passwordLength: "Password must be at least {min} characters long.",
+  }),
+});

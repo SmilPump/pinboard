@@ -1,5 +1,20 @@
 import { AppError } from "./app-error.js";
 
+// Коды ошибок Supabase Auth в ключи каталога
+const ERROR_KEY_BY_AUTH_CODE = Object.freeze({
+  invalid_credentials: "INVALID_CREDENTIALS",
+  email_not_confirmed: "EMAIL_NOT_CONFIRMED",
+  user_already_exists: "EMAIL_TAKEN",
+  email_exists: "EMAIL_TAKEN",
+  weak_password: "WEAK_PASSWORD",
+  email_address_invalid: "INVALID_EMAIL",
+  over_request_rate_limit: "TOO_MANY_REQUESTS",
+  over_email_send_rate_limit: "TOO_MANY_REQUESTS",
+  session_expired: "SESSION_EXPIRED",
+  session_not_found: "SESSION_EXPIRED",
+  refresh_token_not_found: "SESSION_EXPIRED",
+});
+
 // Коды PostgreSQL в ключи каталога
 const ERROR_KEY_BY_POSTGRES_CODE = Object.freeze({
   23505: "ALREADY_SAVED", // нарушена уникальность
@@ -32,16 +47,19 @@ function detectErrorKey(error) {
     return "NETWORK_UNAVAILABLE";
   }
 
-  // Supabase Auth кладёт HTTP-статус в error.status, Storage в error.statusCode
+  // У ошибок входа и хранилища статус лежит в разных полях
   const httpStatus = error?.status ?? error?.statusCode;
 
   return (
+    ERROR_KEY_BY_AUTH_CODE[error?.code] ??
     ERROR_KEY_BY_POSTGRES_CODE[error?.code] ??
     ERROR_KEY_BY_HTTP_STATUS[httpStatus] ??
     "UNEXPECTED_ERROR"
   );
 }
 
+// Supabase Auth оборачивает сетевой сбой в AuthRetryableFetchError
 function isNetworkFailure(error) {
-  return error instanceof TypeError && NETWORK_FAILURE_PATTERN.test(error.message);
+  const isFetchTypeError = error instanceof TypeError && NETWORK_FAILURE_PATTERN.test(error.message);
+  return isFetchTypeError || error?.name === "AuthRetryableFetchError";
 }

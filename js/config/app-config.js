@@ -1,7 +1,7 @@
 // Глобальные настройки приложения (иммутабельны)
 export const APP_CONFIG = Object.freeze({
   // Источник данных: "mock" | "supabase"
-  dataSource: "mock",
+  dataSource: "supabase",
 
   // Включает технические детали ошибок в консоли
   isDevelopment: true,
