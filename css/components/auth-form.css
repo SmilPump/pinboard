@@ -1,0 +1,105 @@
+/* Область страницы входа или регистрации, карточка по центру */
+.auth-page {
+  max-width: 400px;
+  margin: var(--space-5) auto;
+}
+
+/* Карточка с заголовком, формой и ссылкой на другую страницу */
+.auth-card {
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-medium);
+}
+
+.auth-card__title {
+  font-size: var(--font-size-large);
+  text-align: center;
+}
+
+/* Ссылка под формой: «нет аккаунта?» */
+.auth-card__footer {
+  margin-top: var(--space-4);
+  text-align: center;
+  color: var(--color-text-muted);
+}
+
+.auth-card__footer a {
+  color: var(--color-accent);
+  font-weight: 600;
+}
+
+/* Сообщение после регистрации */
+.auth-notice {
+  text-align: center;
+}
+
+/* Форма: поля друг под другом */
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+}
+
+/* Одно поле: подпись, ввод и ошибка */
+.auth-form__field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.auth-form__label {
+  font-size: var(--font-size-small);
+  font-weight: 600;
+}
+
+/* Поле ввода */
+.auth-form__input {
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-small);
+  background: var(--color-bg);
+}
+
+.auth-form__input:focus {
+  border-color: var(--color-accent);
+}
+
+/* Поле с ошибкой; атрибут выставляет auth-form.js */
+.auth-form__input[aria-invalid="true"] {
+  border-color: var(--color-error);
+}
+
+/* Текст ошибки под полем */
+.auth-form__error {
+  font-size: var(--font-size-small);
+  color: var(--color-error);
+}
+
+/* Общая ошибка над кнопкой */
+.auth-form__alert {
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-small);
+  background: var(--color-error-bg);
+  color: var(--color-error);
+  font-size: var(--font-size-small);
+}
+
+/* Кнопка отправки формы */
+.auth-form__submit {
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-round);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  font-weight: 600;
+}
+
+.auth-form__submit:hover {
+  background: var(--color-accent-hover);
+}
+
+/* Кнопка отключена, пока идёт отправка */
+.auth-form__submit:disabled {
+  opacity: 0.6;
+  cursor: default;
+}

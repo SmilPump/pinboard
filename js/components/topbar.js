@@ -1,15 +1,17 @@
 import { UI_TEXTS } from "../config/ui-texts.js";
-import { Icon } from "./icon.js";
+import { buildLoginUrl } from "../core/utils/navigation.js";
+import { AccountMenu } from "./account-menu.js";
 
-const PROFILE_ICON_PATH = "M12 12a4 4 0 100-8 4 4 0 000 8zM4 21a8 8 0 0116 0";
-
-// Верхняя строка: поиск и ссылка на профиль
+// Верхняя строка: поиск и блок аккаунта
 export class Topbar {
   #onSearchSubmit;
+  #onLogout;
+  #accountSlot = document.createElement("div");
 
-  // onSearchSubmit вызывается с непустым текстом запроса
-  constructor(onSearchSubmit) {
+  // onSearchSubmit получает непустой запрос, onLogout вызывается по кнопке выхода
+  constructor({ onSearchSubmit, onLogout }) {
     this.#onSearchSubmit = onSearchSubmit;
+    this.#onLogout = onLogout;
   }
 
   render() {
@@ -20,18 +22,30 @@ export class Topbar {
         <input class="app-topbar__search-input" type="search" name="query"
                placeholder="${UI_TEXTS.topbar.searchPlaceholder}"
                aria-label="${UI_TEXTS.topbar.searchLabel}">
-      </form>
-      <a class="app-topbar__profile" href="profile.html"
-         title="${UI_TEXTS.topbar.profileLabel}">
-        ${Icon.render(PROFILE_ICON_PATH)}
-        <span class="visually-hidden">${UI_TEXTS.topbar.profileLabel}</span>
-      </a>`;
+      </form>`;
 
     header
       .querySelector(".app-topbar__search")
       .addEventListener("submit", (event) => this.#handleSubmit(event));
 
+    this.#accountSlot.className = "app-topbar__account";
+    header.append(this.#accountSlot);
     return header;
+  }
+
+  // user: профиль вошедшего или null. До вызова блок аккаунта пуст
+  showAccount(user) {
+    this.#accountSlot.replaceChildren(
+      user ? new AccountMenu(user, this.#onLogout).render() : this.#createLoginLink()
+    );
+  }
+
+  #createLoginLink() {
+    const link = document.createElement("a");
+    link.className = "app-topbar__login";
+    link.href = buildLoginUrl();
+    link.textContent = UI_TEXTS.auth.logIn;
+    return link;
   }
 
   #handleSubmit(event) {

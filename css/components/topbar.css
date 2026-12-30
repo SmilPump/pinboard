@@ -17,22 +17,73 @@
   background: var(--color-bg);
 }
 
-/* Круглая ссылка на профиль справа.
-   TODO: здесь будет аватар вошедшего пользователя, сейчас иконка */
-.app-topbar__profile {
-  display: grid;
-  place-items: center;
+/* Правая часть строки: кнопка входа или меню аккаунта */
+.app-topbar__account {
+  flex-shrink: 0;
+}
+
+/* Ссылка «Log in» для невошедшего пользователя */
+.app-topbar__login {
+  display: inline-block;
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-round);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  font-weight: 600;
+}
+
+.app-topbar__login:hover {
+  background: var(--color-accent-hover);
+}
+
+/* Обёртка меню аккаунта, нужна для позиции выпадающей панели */
+.account-menu {
+  position: relative;
+}
+
+/* Круглая кнопка с аватаром */
+.account-menu__button {
+  display: block;
   width: 40px;
   height: 40px;
+  overflow: hidden;
   border-radius: var(--radius-round);
+}
+
+.account-menu__avatar {
+  width: 100%;
+  height: 100%;
+}
+
+/* Выпадающая панель под кнопкой */
+.account-menu__panel {
+  position: absolute;
+  top: calc(100% + var(--space-2));
+  right: 0;
+  z-index: 20;
+  min-width: 180px;
+  padding: var(--space-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-medium);
+  background: var(--color-bg);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+}
+
+/* Имя пользователя в начале панели */
+.account-menu__name {
+  padding: var(--space-2) var(--space-3);
+  font-weight: 600;
+}
+
+/* Пункт панели: ссылка или кнопка */
+.account-menu__item {
+  display: block;
+  width: 100%;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-small);
+  text-align: left;
+}
+
+.account-menu__item:hover {
   background: var(--color-surface);
-}
-
-.app-topbar__profile:hover {
-  background: var(--color-surface-hover);
-}
-
-.app-topbar__profile svg {
-  width: 24px;
-  height: 24px;
 }
