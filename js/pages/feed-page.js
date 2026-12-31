@@ -15,7 +15,7 @@ const LOAD_MORE_MARGIN = "400px";
 // Главная страница с лентой фото
 class FeedPage {
   #shell = new AppShell();
-  #actions = new PhotoActions(this.#shell.toast);
+  #actions = new PhotoActions(this.#shell);
   #grid = new PhotoGrid();
   #status = document.createElement("div"); // загрузка, ошибка или пустое состояние
   #sentinel = document.createElement("div"); // метка внизу ленты

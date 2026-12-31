@@ -19,6 +19,7 @@ const ERROR_KEY_BY_AUTH_CODE = Object.freeze({
 const ERROR_KEY_BY_POSTGRES_CODE = Object.freeze({
   23505: "ALREADY_SAVED", // нарушена уникальность
   42501: "ACCESS_DENIED", // недостаточно прав
+  23514: "INVALID_INPUT", // нарушено ограничение check (длина текста)
 });
 
 // HTTP-статусы в ключи каталога

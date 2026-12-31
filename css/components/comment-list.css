@@ -76,3 +76,9 @@
 .comment-list__submit:hover {
   background: var(--color-accent-hover);
 }
+
+/* Кнопка отключена, пока комментарий отправляется */
+.comment-list__submit:disabled {
+  opacity: 0.6;
+  cursor: default;
+}

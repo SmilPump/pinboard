@@ -1,24 +1,27 @@
 import { UI_TEXTS } from "../config/ui-texts.js";
-import { AppError } from "../core/errors/app-error.js";
 
-// Действия над фото, общие для ленты и страницы фото
+// Действия над фото, общие для ленты и страницы фото.
+// shell: AppShell страницы, из него берутся уведомления и проверка входа
 export class PhotoActions {
-  #toast;
+  #shell;
 
-  constructor(toast) {
-    this.#toast = toast;
+  constructor(shell) {
+    this.#shell = shell;
   }
 
-  // TODO: здесь будет сохранение в базу, photo понадобится для запроса.
-  // Пока входа нет, показывам ошибку
-  save(photo) {
-    this.#toast.showError(new AppError("AUTH_REQUIRED"));
+  // Без входа ведёт на страницу входа.
+  // TODO: здесь будет сохранение в базу, photo понадобится для запроса
+  async save(photo) {
+    const user = await this.#shell.requireLogin();
+    if (user) {
+      this.#shell.toast.showInfo(UI_TEXTS.actions.savingSoon);
+    }
   }
 
   // Копирует ссылку на страницу фото
   async share(photo) {
     const url = new URL(`photo.html?id=${encodeURIComponent(photo.id)}`, location.href).href;
     await navigator.clipboard.writeText(url);
-    this.#toast.showSuccess(UI_TEXTS.actions.linkCopied);
+    this.#shell.toast.showSuccess(UI_TEXTS.actions.linkCopied);
   }
 }

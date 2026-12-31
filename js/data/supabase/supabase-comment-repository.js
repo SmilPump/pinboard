@@ -28,4 +28,16 @@ export class SupabaseCommentRepository {
     }
     return data.map(mapComment);
   }
+
+  // Правила базы разрешают добавлять комментарий только от своего имени
+  async addComment({ photoId, authorId, text }) {
+    const client = await getSupabaseClient();
+    const { error } = await client
+      .from("comments")
+      .insert({ photo_id: photoId, author_id: authorId, text });
+
+    if (error) {
+      throw error;
+    }
+  }
 }

@@ -28,7 +28,11 @@ export class Toast {
     this.#show(`success:${message}`, "toast--success", "status", `<p>${escapeHtml(message)}</p>`);
   }
 
-   // Одинаковые уведомления (с одинаковым key) не копятся: новое заменяет старое
+  showInfo(message) {
+    this.#show(`info:${message}`, "toast--info", "status", `<p>${escapeHtml(message)}</p>`);
+  }
+
+  // Одинаковые уведомления (с одинаковым key) - новое заменяет старое
   #show(key, variantClass, role, contentHtml) {
     this.#removeByKey(key);
 
@@ -57,7 +61,7 @@ export class Toast {
       .forEach((toast) => toast.remove());
   }
 
-  // Самые старые уведомления лежат в начале контейнера
+  // старые уведомления лежат в начале контейнера
   #removeOldest() {
     while (this.#container.children.length > MAX_VISIBLE_TOASTS) {
       this.#container.firstElementChild.remove();

@@ -69,6 +69,11 @@ export const ERROR_CATALOG = Object.freeze({
     "Already saved",
     "You have already saved this photo."
   ),
+  INVALID_INPUT: defineError(
+    "E-3422",
+    "Invalid input",
+    "Please check what you entered and try again."
+  ),
   FILE_NOT_SUPPORTED: defineError(
     "E-4001",
     "Unsupported file",

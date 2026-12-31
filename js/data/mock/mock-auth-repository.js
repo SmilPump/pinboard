@@ -3,9 +3,9 @@ import { simulateNetwork } from "./mock-network.js";
 import { MockStorage } from "./mock-storage.js";
 import { SAMPLE_PROFILES } from "./sample-data.js";
 
-const USERS_KEY = "users";
+export const USERS_KEY = "users";
 const SESSION_KEY = "sessionUserId";
-const DEFAULT_AVATAR_URL = "assets/images/default-avatar.svg";
+export const DEFAULT_AVATAR_URL = "assets/images/default-avatar.svg";
 
 // Заглушка входа: аккаунты хранятся в браузере.
 // Пароль лежит открытым текстом, только для разработки

@@ -30,6 +30,7 @@ export const UI_TEXTS = Object.freeze({
     close: "Close",
     more: "More options",
     linkCopied: "Link copied",
+    savingSoon: "Saving photos will be available soon.",
   }),
 
   states: Object.freeze({

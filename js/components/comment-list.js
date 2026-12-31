@@ -8,7 +8,8 @@ export class CommentList {
   #comments;
   #onSubmit;
 
-  // comments: список { text, createdAt, author }, onSubmit получает текст нового комментария
+  // comments: список { text, createdAt, author }.
+  // onSubmit(text) отправляет комментарий; пока он выполняется, кнопка отключена
   constructor(comments, onSubmit) {
     this.#comments = comments;
     this.#onSubmit = onSubmit;
@@ -64,12 +65,21 @@ export class CommentList {
     return `<ul class="comment-list__items">${items.join("")}</ul>`;
   }
 
-  // TODO: в части 5 после успешной отправки поле нужно очищать, а список обновлять
-  #handleSubmit(event) {
+  async #handleSubmit(event) {
     event.preventDefault();
-    const text = new FormData(event.currentTarget).get("text").trim();
-    if (text) {
-      this.#onSubmit(text);
+
+    const form = event.currentTarget;
+    const text = new FormData(form).get("text").trim();
+    if (!text) {
+      return;
+    }
+
+    const submitButton = form.querySelector(".comment-list__submit");
+    submitButton.disabled = true;
+    try {
+      await this.#onSubmit(text);
+    } finally {
+      submitButton.disabled = false;
     }
   }
 }

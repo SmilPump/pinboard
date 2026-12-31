@@ -4,6 +4,7 @@ import { CommentList } from "../components/comment-list.js";
 import { ErrorView } from "../components/error-view.js";
 import { Icon } from "../components/icon.js";
 import { ImageCarousel } from "../components/image-carousel.js";
+import { LikeBlock } from "../components/like-block.js";
 import { Loader } from "../components/loader.js";
 import { PhotoActions } from "../components/photo-actions.js";
 import { PhotoGrid } from "../components/photo-grid.js";
@@ -12,7 +13,6 @@ import { translateError } from "../core/errors/error-translator.js";
 import { installGlobalErrorHandler } from "../core/errors/global-error-handler.js";
 import { formatFullDate, formatRelativeDate } from "../core/utils/date-format.js";
 import { escapeHtml } from "../core/utils/html-escape.js";
-import { formatCount } from "../core/utils/number-format.js";
 import { commentService } from "../services/comment-service.js";
 import { likeService } from "../services/like-service.js";
 import { photoService } from "../services/photo-service.js";
@@ -21,15 +21,14 @@ const HOME_PAGE = "index.html";
 const BACK_ICON_PATH = "M19 12H5M12 19l-7-7 7-7";
 const SHARE_ICON_PATH = "M12 15V4M8 8l4-4 4 4M5 14v6h14v-6";
 const MORE_ICON_PATH = "M5 12h.01M12 12h.01M19 12h.01";
-const HEART_ICON_PATH =
-  "M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z";
 
-// Страница одного фото. Адрес вида photo.html?id=photo-4
+// Страница одного фото. Адрес вида photo.html?id=<id фото>
 class PhotoPage {
   #shell = new AppShell();
-  #actions = new PhotoActions(this.#shell.toast);
+  #actions = new PhotoActions(this.#shell);
   #root = document.createElement("div");
   #photoId = new URLSearchParams(location.search).get("id");
+  #slots = null;
   #cardHandlers = {
     onSave: (photo) => this.#actions.save(photo),
     onShare: (photo) => this.#actions.share(photo),
@@ -48,20 +47,12 @@ class PhotoPage {
       return;
     }
 
-    const slots = this.#buildLayout();
-    this.#loadMain(slots);
+    this.#slots = this.#buildLayout();
+    this.#loadMain();
 
     // Лайки и комментарии грузятся сразу, не дожидаясь фото
-    this.#loadBlock(
-      slots.likes,
-      () => likeService.getLikeInfo(this.#photoId),
-      (info) => this.#renderLikes(info)
-    );
-    this.#loadBlock(
-      slots.comments,
-      () => commentService.getComments(this.#photoId),
-      (comments) => this.#renderComments(comments)
-    );
+    this.#loadLikes();
+    this.#loadComments();
   }
 
   // Строит пустую раскладку и возвращает места (slots), в которые блоки выводят содержимое
@@ -98,18 +89,34 @@ class PhotoPage {
   }
 
   // Главный блок. Если он не загрузился, ошибка показывается на всю страницу
-  async #loadMain(slots) {
-    slots.media.replaceChildren(Loader.render());
+  async #loadMain() {
+    this.#slots.media.replaceChildren(Loader.render());
 
     try {
       const photo = await photoService.getPhoto(this.#photoId);
       document.title = `${photo.title} - ${UI_TEXTS.site.name}`;
-      slots.media.replaceChildren(new ImageCarousel(photo.images, photo.title).render());
-      slots.details.replaceChildren(this.#renderDetails(photo));
-      this.#loadMoreFromOwner(slots.more, photo);
+      this.#slots.media.replaceChildren(new ImageCarousel(photo.images, photo.title).render());
+      this.#slots.details.replaceChildren(this.#renderDetails(photo));
+      this.#loadMoreFromOwner(photo);
     } catch (error) {
       this.#showPageError(translateError(error));
     }
+  }
+
+  #loadLikes() {
+    return this.#loadBlock(
+      this.#slots.likes,
+      () => likeService.getLikeInfo(this.#photoId),
+      (info) => new LikeBlock(info, (nextLiked) => this.#toggleLike(nextLiked)).render()
+    );
+  }
+
+  #loadComments() {
+    return this.#loadBlock(
+      this.#slots.comments,
+      () => commentService.getComments(this.#photoId),
+      (comments) => new CommentList(comments, (text) => this.#addComment(text)).render()
+    );
   }
 
   // Загружает независимый блок страницы: показывает загрузку, результат или ошибку с Retry
@@ -127,12 +134,12 @@ class PhotoPage {
     }
   }
 
-  // Необязательный блок: если не загрузился, просто не показывается
-  async #loadMoreFromOwner(slot, photo) {
+  // Необязательный блок - не загрузился - не показывается
+  async #loadMoreFromOwner(photo) {
     try {
       const photos = await photoService.getMorePhotosFromOwner(photo.owner.id, photo.id);
       if (photos.length > 0) {
-        this.#renderMoreFromOwner(slot, photos);
+        this.#renderMoreFromOwner(photos);
       }
     } catch (error) {
       translateError(error).logDetails();
@@ -181,33 +188,7 @@ class PhotoPage {
     return element;
   }
 
-  // info: { count, isLikedByCurrentUser }
-  #renderLikes(info) {
-    const element = document.createElement("div");
-    element.className = "like-block";
-    element.innerHTML = `
-      <button type="button" class="like-block__button"
-              aria-pressed="${info.isLikedByCurrentUser}">
-        ${Icon.render(HEART_ICON_PATH)}
-        <span class="visually-hidden">${UI_TEXTS.photo.like}</span>
-      </button>
-      <span class="like-block__count">${formatCount(info.count)}</span>`;
-
-    element
-      .querySelector(".like-block__button")
-      .addEventListener("click", () => this.#runAction(() => likeService.toggleLike(this.#photoId)));
-
-    return element;
-  }
-
-  #renderComments(comments) {
-    const list = new CommentList(comments, (text) =>
-      this.#runAction(() => commentService.addComment(this.#photoId, text))
-    );
-    return list.render();
-  }
-
-  #renderMoreFromOwner(slot, photos) {
+  #renderMoreFromOwner(photos) {
     const section = document.createElement("section");
     section.className = "photo-page__more";
     section.innerHTML = `<h2 class="photo-page__more-title">${UI_TEXTS.photo.moreFromOwner}</h2>`;
@@ -215,22 +196,47 @@ class PhotoPage {
     // Сетка должна попасть в страницу до добавления карточек: колонки считаются по её ширине
     const grid = new PhotoGrid();
     section.append(grid.element);
-    slot.replaceChildren(section);
+    this.#slots.more.replaceChildren(section);
     grid.addPhotos(photos, this.#cardHandlers);
   }
 
-  // Выполняет действие пользователя; ошибка показывается уведомлением
+  // Возвращает true, если лайк сохранён; без входа ведёт на страницу входа
+  async #toggleLike(nextLiked) {
+    const user = await this.#shell.requireLogin();
+    if (!user) {
+      return false;
+    }
+    return this.#runAction(() => likeService.setLiked(this.#photoId, nextLiked));
+  }
+
+  // После добавления список комментариев загружается заново
+  async #addComment(text) {
+    const user = await this.#shell.requireLogin();
+    if (!user) {
+      return;
+    }
+
+    const isAdded = await this.#runAction(() => commentService.addComment(this.#photoId, text));
+    if (isAdded) {
+      await this.#loadComments();
+    }
+  }
+
+  // Выполняет действие пользователя. Возвращает true при успехе,
+  // при ошибке показывает уведомление и возвращает false
   async #runAction(action) {
     try {
       await action();
+      return true;
     } catch (error) {
       const appError = translateError(error);
       appError.logDetails();
       this.#shell.toast.showError(appError);
+      return false;
     }
   }
 
-  // Если страницу открыли по прямой ссылке, истории нашего сайта нет, и ведём на главную
+  // Если страницу открыли по прямой ссылке - на главную
   #goBack() {
     if (document.referrer.startsWith(location.origin)) {
       history.back();
@@ -239,7 +245,7 @@ class PhotoPage {
     }
   }
 
-  // Повтор бесполезен, если фото не существует
+  //если фото не существует
   #showPageError(error) {
     error.logDetails();
     const retry = error.key === "PHOTO_NOT_FOUND" ? null : () => this.#load();

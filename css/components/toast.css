@@ -56,3 +56,10 @@
 .toast__close:hover {
   background: rgba(0, 0, 0, 0.08);
 }
+
+/* Вариант уведомления: нейтральное сообщение */
+.toast--info {
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
