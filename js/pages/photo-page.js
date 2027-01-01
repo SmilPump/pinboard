@@ -8,6 +8,7 @@ import { LikeBlock } from "../components/like-block.js";
 import { Loader } from "../components/loader.js";
 import { PhotoActions } from "../components/photo-actions.js";
 import { PhotoGrid } from "../components/photo-grid.js";
+import { SaveButton } from "../components/save-button.js";
 import { AppError } from "../core/errors/app-error.js";
 import { translateError } from "../core/errors/error-translator.js";
 import { installGlobalErrorHandler } from "../core/errors/global-error-handler.js";
@@ -29,10 +30,6 @@ class PhotoPage {
   #root = document.createElement("div");
   #photoId = new URLSearchParams(location.search).get("id");
   #slots = null;
-  #cardHandlers = {
-    onSave: (photo) => this.#actions.save(photo),
-    onShare: (photo) => this.#actions.share(photo),
-  };
 
   start() {
     this.#shell.mount();
@@ -88,12 +85,16 @@ class PhotoPage {
     };
   }
 
-  // Главный блок. Если он не загрузился, ошибка показывается на всю страницу
+  // Главный блок. Если он не загрузился, ошибка показывается на всю страницу.
+  // Кнопке Save нужно знать, сохранено ли фото, поэтому блок ждёт и этот список
   async #loadMain() {
     this.#slots.media.replaceChildren(Loader.render());
 
     try {
-      const photo = await photoService.getPhoto(this.#photoId);
+      const [photo] = await Promise.all([
+        photoService.getPhoto(this.#photoId),
+        this.#actions.whenReady(),
+      ]);
       document.title = `${photo.title} - ${UI_TEXTS.site.name}`;
       this.#slots.media.replaceChildren(new ImageCarousel(photo.images, photo.title).render());
       this.#slots.details.replaceChildren(this.#renderDetails(photo));
@@ -134,7 +135,7 @@ class PhotoPage {
     }
   }
 
-  // Необязательный блок - не загрузился - не показывается
+  // Необязательный блок: если не загрузился, просто не показывается
   async #loadMoreFromOwner(photo) {
     try {
       const photos = await photoService.getMorePhotosFromOwner(photo.owner.id, photo.id);
@@ -159,7 +160,6 @@ class PhotoPage {
           ${Icon.render(SHARE_ICON_PATH)}
           <span class="visually-hidden">${UI_TEXTS.actions.share}</span>
         </button>
-        <button type="button" class="photo-details__save">${UI_TEXTS.actions.save}</button>
       </div>
       <h1 class="photo-details__title">${escapeHtml(photo.title)}</h1>
       ${photo.description
@@ -178,9 +178,13 @@ class PhotoPage {
       </p>`;
 
     // TODO: меню "..." появится позже, пока кнопка отключена
-    element
-      .querySelector(".photo-details__save")
-      .addEventListener("click", () => this.#actions.save(photo));
+    const saveButton = new SaveButton({
+      className: "photo-details__save",
+      isSaved: this.#actions.isSaved(photo),
+      onToggle: (nextSaved) => this.#actions.setSaved(photo, nextSaved),
+    });
+    element.querySelector(".photo-details__toolbar").append(saveButton.render());
+
     element
       .querySelector(".photo-details__share")
       .addEventListener("click", () => this.#actions.share(photo));
@@ -197,7 +201,7 @@ class PhotoPage {
     const grid = new PhotoGrid();
     section.append(grid.element);
     this.#slots.more.replaceChildren(section);
-    grid.addPhotos(photos, this.#cardHandlers);
+    grid.addPhotos(photos, this.#actions.cardHandlers);
   }
 
   // Возвращает true, если лайк сохранён; без входа ведёт на страницу входа
@@ -236,7 +240,7 @@ class PhotoPage {
     }
   }
 
-  // Если страницу открыли по прямой ссылке - на главную
+  // Если страницу открыли по прямой ссылке, истории нашего сайта нет, и ведём на главную
   #goBack() {
     if (document.referrer.startsWith(location.origin)) {
       history.back();
@@ -245,7 +249,7 @@ class PhotoPage {
     }
   }
 
-  //если фото не существует
+  // Повтор бесполезен, если фото не существует
   #showPageError(error) {
     error.logDetails();
     const retry = error.key === "PHOTO_NOT_FOUND" ? null : () => this.#load();

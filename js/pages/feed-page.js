@@ -15,13 +15,19 @@ class FeedPage {
     installGlobalErrorHandler((error) => this.#shell.toast.showError(error));
 
     new PhotoFeed({
-      loadPage: (pageIndex) => photoService.getFeedPage(pageIndex),
-      cardHandlers: {
-        onSave: (photo) => this.#actions.save(photo),
-        onShare: (photo) => this.#actions.share(photo),
-      },
+      loadPage: (pageIndex) => this.#loadPage(pageIndex),
+      cardHandlers: this.#actions.cardHandlers,
       empty: { title: UI_TEXTS.feed.emptyTitle, hint: UI_TEXTS.feed.emptyHint },
     }).mount(this.#shell.content);
+  }
+
+  // Карточкам сразу нужно знать, какие фото сохранены, поэтому порция ждёт этот список
+  async #loadPage(pageIndex) {
+    const [page] = await Promise.all([
+      photoService.getFeedPage(pageIndex),
+      this.#actions.whenReady(),
+    ]);
+    return page;
   }
 }
 

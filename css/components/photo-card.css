@@ -102,3 +102,14 @@
     opacity: 1;
   }
 }
+
+/* Фото сохранено: кнопка тёмная */
+.photo-card__save[aria-pressed="true"] {
+  background: var(--color-text);
+}
+
+/* Кнопка отключена, пока сохранение выполняется */
+.photo-card__save:disabled {
+  opacity: 0.6;
+  cursor: default;
+}

@@ -34,13 +34,19 @@ class SearchPage {
     this.#root.append(heading);
 
     new PhotoFeed({
-      loadPage: (pageIndex) => photoService.searchPhotos(query, pageIndex),
-      cardHandlers: {
-        onSave: (photo) => this.#actions.save(photo),
-        onShare: (photo) => this.#actions.share(photo),
-      },
+      loadPage: (pageIndex) => this.#loadPage(query, pageIndex),
+      cardHandlers: this.#actions.cardHandlers,
       empty: { title: UI_TEXTS.search.emptyTitle, hint: UI_TEXTS.search.emptyHint },
     }).mount(this.#root);
+  }
+
+  // Карточкам сразу нужно знать, какие фото сохранены, поэтому порция ждёт этот список
+  async #loadPage(query, pageIndex) {
+    const [page] = await Promise.all([
+      photoService.searchPhotos(query, pageIndex),
+      this.#actions.whenReady(),
+    ]);
+    return page;
   }
 }
 

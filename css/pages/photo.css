@@ -177,3 +177,14 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* Фото сохранено: кнопка тёмная */
+.photo-details__save[aria-pressed="true"] {
+  background: var(--color-text);
+}
+
+/* Кнопка отключена, пока сохранение выполняется */
+.photo-details__save:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
