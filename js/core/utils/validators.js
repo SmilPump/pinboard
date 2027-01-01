@@ -1,13 +1,9 @@
 import { APP_CONFIG } from "../../config/app-config.js";
 import { UI_TEXTS } from "../../config/ui-texts.js";
+import { fillTemplate } from "./text-template.js";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const USERNAME_PATTERN = /^[A-Za-z0-9_]+$/;
-
-// Подставляет значения в {min}, {max} внутри текста
-function fillTemplate(template, values) {
-  return template.replace(/\{(\w+)\}/g, (_, name) => values[name]);
-}
 
 function validateEmail(email) {
   return EMAIL_PATTERN.test(email) ? null : UI_TEXTS.validation.emailInvalid;
@@ -30,6 +26,22 @@ function validatePassword(password) {
   return password.length >= min
     ? null
     : fillTemplate(UI_TEXTS.validation.passwordLength, { min });
+}
+
+function validateTitle(title) {
+  const max = APP_CONFIG.limits.titleMaxLength;
+
+  if (!title) {
+    return UI_TEXTS.validation.titleRequired;
+  }
+  return title.length > max ? fillTemplate(UI_TEXTS.validation.titleLength, { max }) : null;
+}
+
+function validateDescription(description) {
+  const max = APP_CONFIG.limits.descriptionMaxLength;
+  return description.length > max
+    ? fillTemplate(UI_TEXTS.validation.descriptionLength, { max })
+    : null;
 }
 
 // Оставляет только поля с ошибкой: { имяПоля: текстОшибки }. Пустой объект значит, что ошибок нет
@@ -55,5 +67,14 @@ export function validateSignUpFields({ email, username, password }) {
     email: validateEmail(email),
     username: validateUsername(username),
     password: validatePassword(password),
+  });
+}
+
+// fileCount: сколько файлов выбрано
+export function validatePhotoFields({ title, description, fileCount }) {
+  return collectErrors({
+    files: fileCount === 0 ? UI_TEXTS.validation.filesRequired : null,
+    title: validateTitle(title),
+    description: validateDescription(description),
   });
 }

@@ -83,5 +83,25 @@ export const UI_TEXTS = Object.freeze({
     usernameLength: "Username must be {min}-{max} characters long.",
     usernameChars: "Use only letters, digits and underscores.",
     passwordLength: "Password must be at least {min} characters long.",
+    titleRequired: "Enter a title.",
+    titleLength: "Title must be at most {max} characters long.",
+    descriptionLength: "Description must be at most {max} characters long.",
+    filesRequired: "Choose at least one photo.",
+    filesLimit: "You can add up to {max} photos.",
+    fileRejected: "{name} was skipped: use JPG, PNG or WebP up to {size} MB.",
   }),
+
+  upload: Object.freeze({
+    title: "Add a photo",
+    filesLabel: "Photos",
+    chooseFiles: "Choose photos",
+    filesHint: "JPG, PNG or WebP, up to {maxFiles} photos, {maxSize} MB each. The first one becomes the cover.",
+    coverLabel: "Cover",
+    removeFile: "Remove photo",
+    titleLabel: "Title",
+    descriptionLabel: "Description (optional)",
+    submit: "Publish",
+    uploading: "Uploading...",
+  }),
+  
 });
