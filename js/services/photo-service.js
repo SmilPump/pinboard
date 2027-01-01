@@ -3,8 +3,9 @@ import { dataSource } from "../data/data-source.js";
 import { CachedLoader } from "./cached-loader.js";
 
 const FEED_CACHE_PREFIX = "photos:feed";
+const OWNER_CACHE_PREFIX = "photos:owner";
 
-// Правила работы с фото: порции ленты, отдельные фото и кэш
+// Правила работы с фото - порции ленты, отдельные фото и кэш
 class PhotoService {
   #repository;
   #loader = new CachedLoader();
@@ -31,14 +32,15 @@ class PhotoService {
   async getMorePhotosFromOwner(ownerId, excludePhotoId) {
     const limit = APP_CONFIG.photoPage.moreFromOwnerLimit;
 
-    return this.#loader.load(`photos:owner:${ownerId}:${excludePhotoId}`, () =>
+    return this.#loader.load(`${OWNER_CACHE_PREFIX}:${ownerId}:${excludePhotoId}`, () =>
       this.#repository.getPhotosByOwner({ ownerId, excludePhotoId, limit })
     );
   }
 
-  // Нужно вызывать после добавления или удаления фото
+  // Сбрасывает ленту и списки фото авторов; нужно после добавления или удаления фото
   clearFeedCache() {
     this.#loader.clearByPrefix(FEED_CACHE_PREFIX);
+    this.#loader.clearByPrefix(OWNER_CACHE_PREFIX);
   }
 }
 

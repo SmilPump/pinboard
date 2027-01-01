@@ -15,6 +15,7 @@ export const APP_CONFIG = Object.freeze({
     allowedMimeTypes: Object.freeze(["image/jpeg", "image/png", "image/webp"]),
     maxImagesPerPhoto: 5,
     maxImageSidePx: 1600, // ресайз по длинной стороне перед загрузкой
+    outputQuality: 0.85, // качество JPEG после уменьшения, от 0 до 1
   }),
 
   limits: Object.freeze({
@@ -38,10 +39,16 @@ export const APP_CONFIG = Object.freeze({
   moreFromOwnerLimit: 6,
   }),
 
+  storage: Object.freeze({
+    bucket: "photos",
+  }),
+
   // Настройки заглушек данных
   mock: Object.freeze({
     networkDelayMs: 300,
     simulateFailure: false, // true: любая загрузка завершается ошибкой E-3001
+    uploadMaxSidePx: 800,
+    uploadQuality: 0.7,
   }),
 
   // publishable key. i url
