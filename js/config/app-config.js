@@ -29,6 +29,7 @@ export const APP_CONFIG = Object.freeze({
 
   search: Object.freeze({
     debounceMs: 400,
+    maxQueryLength: 100,
   }),
 
   cache: Object.freeze({

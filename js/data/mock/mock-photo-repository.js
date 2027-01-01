@@ -63,6 +63,26 @@ export class MockPhotoRepository {
       .map((sample) => this.#buildPhoto(sample, images));
   }
 
+  // Поиск по названию и описанию без учёта регистра; формат ответа как у getPhotos
+  async searchPhotos({ query, offset, limit }) {
+    await simulateNetwork();
+
+    const needle = query.toLowerCase();
+    const { photos, images } = this.#readAll();
+    const matches = sortNewestFirst(
+      photos.filter(
+        (photo) =>
+          photo.title.toLowerCase().includes(needle) ||
+          photo.description.toLowerCase().includes(needle)
+      )
+    );
+
+    return {
+      photos: matches.slice(offset, offset + limit).map((sample) => this.#buildPhoto(sample, images)),
+      hasMore: offset + limit < matches.length,
+    };
+  }
+
   // images: список { blob, width, height }. Возвращает id нового фото
   async createPhoto({ ownerId, title, description, images }) {
     await simulateNetwork();

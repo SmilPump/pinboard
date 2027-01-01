@@ -103,5 +103,13 @@ export const UI_TEXTS = Object.freeze({
     submit: "Publish",
     uploading: "Uploading...",
   }),
+
+  search: Object.freeze({
+    title: "Results for: {query}",
+    prompt: "Enter a search term",
+    promptHint: "Type a word in the search bar above.",
+    emptyTitle: "No results",
+    emptyHint: "Try a different word.",
+  }),
   
 });

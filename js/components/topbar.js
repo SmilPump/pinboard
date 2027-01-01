@@ -23,6 +23,12 @@ export class Topbar {
                placeholder="${UI_TEXTS.topbar.searchPlaceholder}"
                aria-label="${UI_TEXTS.topbar.searchLabel}">
       </form>`;
+      
+      // На странице поиска поле показывает текущий запрос
+    if (location.pathname.endsWith("search.html")) {
+      header.querySelector(".app-topbar__search-input").value =
+        new URLSearchParams(location.search).get("q") ?? "";
+    }
 
     header
       .querySelector(".app-topbar__search")

@@ -17,13 +17,27 @@ const PHOTO_COLUMNS = `
 export class SupabasePhotoRepository {
   #imageStorage = new SupabaseImageStorage();
 
-  // Порция ленты, новые первыми. Лишняя строка в запросе означает, что есть следующая порция
-  async getPhotos({ offset, limit }) {
+  // Порция ленты, новые первыми
+  async getPhotos(page) {
+    return this.#loadPage((query) => query, page);
+  }
+
+  // Поиск по названию и описанию без учёта регистра.
+  // Текст запроса уже очищен от служебных символов (search-query.js)
+  async searchPhotos({ query, offset, limit }) {
+    const pattern = `%${query}%`;
+    return this.#loadPage(
+      (photosQuery) => photosQuery.or(`title.ilike.${pattern},description.ilike.${pattern}`),
+      { offset, limit }
+    );
+  }
+
+  // Общая часть ленты и поиска: applyFilter добавляет условия к запросу.
+  // Лишняя строка в запросе означает, что есть следующая порция
+  async #loadPage(applyFilter, { offset, limit }) {
     const client = await getSupabaseClient();
 
-    const { data, error } = await client
-      .from("photos")
-      .select(PHOTO_COLUMNS)
+    const { data, error } = await applyFilter(client.from("photos").select(PHOTO_COLUMNS))
       .order("created_at", { ascending: false })
       .order("id")
       .range(offset, offset + limit);

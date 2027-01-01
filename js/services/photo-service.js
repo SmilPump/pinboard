@@ -1,11 +1,13 @@
 import { APP_CONFIG } from "../config/app-config.js";
+import { normalizeSearchQuery } from "../core/utils/search-query.js";
 import { dataSource } from "../data/data-source.js";
 import { CachedLoader } from "./cached-loader.js";
 
 const FEED_CACHE_PREFIX = "photos:feed";
 const OWNER_CACHE_PREFIX = "photos:owner";
+const SEARCH_CACHE_PREFIX = "photos:search";
 
-// Правила работы с фото - порции ленты, отдельные фото и кэш
+// Правила работы с фото: порции ленты, поиск, отдельные фото и кэш
 class PhotoService {
   #repository;
   #loader = new CachedLoader();
@@ -23,6 +25,19 @@ class PhotoService {
     );
   }
 
+  // Результаты поиска, порция номер pageIndex. Пустой запрос даёт пустой результат
+  async searchPhotos(rawQuery, pageIndex) {
+    const query = normalizeSearchQuery(rawQuery);
+    if (!query) {
+      return { photos: [], hasMore: false };
+    }
+
+    const limit = APP_CONFIG.feed.pageSize;
+    return this.#loader.load(`${SEARCH_CACHE_PREFIX}:${query.toLowerCase()}:${pageIndex}`, () =>
+      this.#repository.searchPhotos({ query, offset: pageIndex * limit, limit })
+    );
+  }
+
   // Если фото нет, выбрасывает AppError PHOTO_NOT_FOUND
   async getPhoto(id) {
     return this.#loader.load(`photo:${id}`, () => this.#repository.getPhotoById(id));
@@ -37,10 +52,11 @@ class PhotoService {
     );
   }
 
-  // Сбрасывает ленту и списки фото авторов; нужно после добавления или удаления фото
+  // Сбрасывает ленту, поиск и списки фото авторов; нужно после добавления или удаления фото
   clearFeedCache() {
     this.#loader.clearByPrefix(FEED_CACHE_PREFIX);
     this.#loader.clearByPrefix(OWNER_CACHE_PREFIX);
+    this.#loader.clearByPrefix(SEARCH_CACHE_PREFIX);
   }
 }
 
